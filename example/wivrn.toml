@@ -61,7 +61,7 @@ run = { args = [
 [[default.steps]]
 id = "build"
 cache = ["build"]
-run = "cmake --build build --parallel"
+run = "cmake --build build"
 
 [[default.steps]]
 id = "install"

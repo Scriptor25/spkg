@@ -29,7 +29,7 @@ run = "cmake -S source -B build -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DUSE_STA
 [[default.steps]]
 id = "build"
 cache = ["build"]
-run = "cmake --build build --parallel"
+run = "cmake --build build"
 
 [[default.steps]]
 id = "install"

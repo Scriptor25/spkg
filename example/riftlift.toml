@@ -1,0 +1,59 @@
+id = "riftlift"
+name = "RiftLift"
+description = "Download and play the Rift / PC VR games you own on Windows and Linux, through SteamVR or any OpenXR runtime. No Meta PC app. Free and open source."
+params = ["version"]
+
+[[steps]]
+id = "clone"
+cache = ["source"]
+once = true
+run = { args = [
+    "git",
+    "clone",
+    "--depth",
+    "1",
+    "--single-branch",
+    "--branch",
+    "$(package.version?:main)",
+    "--recurse-submodules",
+    "--shallow-submodules",
+    "https://github.com/Villagers654/RiftLift.git",
+    "source",
+] }
+
+[[default.steps]]
+id = "configure"
+cache = ["build"]
+run = { args = [
+    "cmake",
+    "-S",
+    "source",
+    "-B",
+    "build",
+    "-G",
+    "Ninja",
+    "-DCMAKE_BUILD_TYPE=MinSizeRel",
+    "-DCMAKE_C_COMPILER=clang",
+    "-DCMAKE_CXX_COMPILER=clang++",
+    "-DRIFTLIFT_BUILD_LAUNCHER=ON",
+    "-DRIFTLIFT_BUILD_RUNTIME=ON",
+    "-DRIFTLIFT_BUILD_TESTS=OFF",
+] }
+
+[[default.steps]]
+id = "build"
+cache = ["build"]
+run = "cmake --build build"
+
+[[default.steps]]
+id = "install"
+persist = [".files"]
+run = [
+    "sudo cmake --install build",
+    { args = "cat build/install_manifest.txt", capture = { name = ".files", array = true } },
+]
+
+[[default.steps]]
+id = "remove"
+remove = true
+run = { foreach = { var = ".file", of = "install.files" }, args = "sudo rm $(.file)" }
