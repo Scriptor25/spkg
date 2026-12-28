@@ -47,13 +47,23 @@ run = "cmake --build build"
 
 [[default.steps]]
 id = "install"
-persist = [".files"]
 run = [
-    "sudo cmake --install build",
-    { args = "cat build/install_manifest.txt", capture = { name = ".files", array = true } },
+    "sudo install -Dm755 build/bin/riftlift /usr/local/bin/riftlift",
+    "sudo install -Dm755 build/bin/riftlift-cli /usr/local/bin/riftlift-cli",
+    "sudo install -Dm755 build/bin/riftlift-runtime /usr/local/bin/riftlift-runtime",
+    "sudo install -Dm644 source/assets/io.github.villagers654.RiftLift.desktop /usr/local/share/applications/io.github.villagers654.RiftLift.desktop",
+    "sudo install -Dm644 source/assets/io.github.villagers654.RiftLift.svg /usr/local/share/icons/hicolor/scalable/apps/io.github.villagers654.RiftLift.svg",
+    "sudo update-desktop-database",
 ]
 
 [[default.steps]]
 id = "remove"
 remove = true
-run = { foreach = { var = ".file", of = "install.files" }, args = "sudo rm $(.file)" }
+run = [
+    "sudo rm /usr/local/bin/riftlift",
+    "sudo rm /usr/local/bin/riftlift-cli",
+    "sudo rm /usr/local/bin/riftlift-runtime",
+    "sudo rm /usr/local/share/applications/io.github.villagers654.RiftLift.desktop",
+    "sudo rm /usr/local/share/icons/hicolor/scalable/apps/io.github.villagers654.RiftLift.svg",
+    "sudo update-desktop-database",
+]

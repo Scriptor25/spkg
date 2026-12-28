@@ -14,7 +14,7 @@ run = { args = [
     "1",
     "--single-branch",
     "--branch",
-    "$(package.version?:v26.9)",
+    "$(package.version?:master)",
     "--recurse-submodules",
     "--shallow-submodules",
     "https://github.com/WiVRn/WiVRn.git",

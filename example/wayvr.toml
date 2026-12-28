@@ -36,13 +36,13 @@ run = { args = [
 
 [[default.steps]]
 id = "install"
-persist = [".files"]
 run = [
-    "sudo install -t /usr/local/bin/ build/release/wayvr",
-    { args = "echo '/usr/local/bin/wayvr'", capture = { name = ".files", array = true } },
+    "sudo install -Dm755 build/release/wayvr /usr/local/bin/wayvr",
 ]
 
 [[default.steps]]
 id = "remove"
 remove = true
-run = { foreach = { var = ".file", of = "install.files" }, args = "sudo rm $(.file)" }
+run = [
+    "sudo rm /usr/local/bin/wayvr",
+]
