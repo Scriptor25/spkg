@@ -18,7 +18,7 @@ namespace spkg
     toolkit::result<> Install(
         Config &config,
         Specifier spec,
-        std::span<const std::string_view> line,
+        std::span<const std::string> line,
         bool use_cache,
         bool remove);
     toolkit::result<> Remove(Config &config, Specifier spec);

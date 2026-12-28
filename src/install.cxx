@@ -752,7 +752,7 @@ static toolkit::result<> execute_segment(
 toolkit::result<> spkg::Install(
     Config &config,
     Specifier spec,
-    std::span<const std::string_view> line,
+    std::span<const std::string> line,
     bool use_cache,
     bool remove)
 {
@@ -764,13 +764,13 @@ toolkit::result<> spkg::Install(
     for (auto &param : package.Params)
         if (auto res = manifest.insert(
             {
-                .id = param,
-                .kind = args::entry_kind::value,
+                .id       = param,
+                .kind     = args::entry_kind::value,
                 .patterns = { param, "-" + param, "--" + param },
             }); !res)
             return res;
 
-    std::vector<std::string_view> next(line.size() + 1);
+    std::vector<std::string> next(line.size() + 1);
     for (size_t i = 0; i < line.size(); ++i)
         next[i + 1] = line[i];
 
@@ -796,11 +796,11 @@ toolkit::result<> spkg::Install(
     Context context
     {
         .UseCache = use_cache,
-        .Remove = remove,
-        .Pkg = package,
-        .WorkDir = work_dir,
-        .Persist = {},
-        .Stack = {},
+        .Remove   = remove,
+        .Pkg      = package,
+        .WorkDir  = work_dir,
+        .Persist  = {},
+        .Stack    = {},
     };
 
     if (auto it = config.Installed.find(spec); it != config.Installed.end())

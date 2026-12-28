@@ -31,8 +31,8 @@ static toolkit::result<spkg::Config> read_config()
 
     return spkg::Config
     {
-        .Cache = spkg::GetDefaultCacheDir(),
-        .Packages = { spkg::GetDefaultPackagesDir() },
+        .Cache     = spkg::GetDefaultCacheDir(),
+        .Packages  = { spkg::GetDefaultPackagesDir() },
         .Installed = {},
     };
 }
@@ -56,8 +56,8 @@ static spkg::Config read_config_no_lock()
 
     return spkg::Config
     {
-        .Cache = spkg::GetDefaultCacheDir(),
-        .Packages = { spkg::GetDefaultPackagesDir() },
+        .Cache     = spkg::GetDefaultCacheDir(),
+        .Packages  = { spkg::GetDefaultPackagesDir() },
         .Installed = {},
     };
 }
@@ -219,12 +219,12 @@ int main(const int argc, const char **argv)
     if (it == operations.end())
     {
         std::cerr
-                << "invalid operation '"
-                << args[0]
-                << "'. Use '"
-                << args.file()
-                << " help' to print the manual."
-                << std::endl;
+            << "invalid operation '"
+            << args[0]
+            << "'. Use '"
+            << args.file()
+            << " help' to print the manual."
+            << std::endl;
         return 1;
     }
 
